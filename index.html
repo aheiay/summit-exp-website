@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.remove('no-js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__summit)document.documentElement.classList.remove('js')},3000)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="logo" href="#top" aria-label="Summit EXP, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#3f7362"/><path d="M5 24l7.5-12 4.5 7 3-4.5L27 24z" fill="#f5f1e6"/><circle cx="22.5" cy="9" r="2.4" fill="#f0c46a"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#f0c46a"/><path d="M5 24l7.5-12 4.5 7 3-4.5L27 24z" fill="#3a2712"/><circle cx="22.5" cy="9" r="2.4" fill="#ee8420"/></svg>
       Summit<b>EXP</b>
     </a>
     <nav class="nav__links" aria-label="Main">
@@ -74,6 +74,12 @@
     <div class="stat reveal" style="--d:.21s"><b data-count="2">2</b><span>leaderboards: fastest time and least stamina</span></div>
   </div>
 </section>
+
+<!-- ============ TICKER ============ -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <span>Dom</span><span>Mt Fuji</span><span>Lion Rock</span><span>Lantau Peak</span><span>Ma On Shan</span><span>Tai Mo Shan</span><span>Wong Leng</span><span>Tateyama</span><span>Sharp Peak</span><span>Pen y Fan</span>
+  <span>Dom</span><span>Mt Fuji</span><span>Lion Rock</span><span>Lantau Peak</span><span>Ma On Shan</span><span>Tai Mo Shan</span><span>Wong Leng</span><span>Tateyama</span><span>Sharp Peak</span><span>Pen y Fan</span>
+</div></div>
 
 <!-- ============ HOW IT PLAYS ============ -->
 <section class="section story" id="how">
@@ -132,7 +138,7 @@
 <section class="section maps" id="maps">
   <div class="wrap">
     <div class="maps__top">
-      <div class="maps__copy on-dark">
+      <div class="maps__copy">
         <p class="eyebrow reveal">Maps</p>
         <h2 class="h2 reveal" style="--d:.06s">70+ real mountains across four regions.</h2>
         <p class="lead reveal" style="--d:.12s">Start with 8 free maps, then keep going. More mountains arrive in regional map packs, from the Alps to Asia.</p>
@@ -175,10 +181,10 @@
       <h2 class="h2 reveal" style="--d:.06s">Everything you would carry up a mountain.</h2>
     </div>
     <div class="bento">
-      <article class="card card--green card--wide reveal">
+      <article class="card card--orange card--wide reveal">
         <h3 class="h3">Pack for the mountain</h3>
         <p>Water, food, layers and poles all have weight, and your pack has a limit. Required and suggested gear are listed for every map.</p>
-        <span class="chip" style="background:rgba(255,253,242,.14)">Backpack presets</span>
+        <span class="chip" style="background:rgba(47,52,56,.12)">Backpack presets</span>
         <div class="phone"><img src="assets/screens/backpack.webp" width="600" height="1298" alt="Backpack screen with saved setups and carried items" loading="lazy"></div>
       </article>
       <article class="card card--gold reveal" style="--d:.08s">
@@ -202,7 +208,7 @@
         <span class="chip">Up to 5 slots</span>
         <div class="phone"><img src="assets/screens/hikers.webp" width="600" height="1298" alt="Hiker selection with four hikers" loading="lazy"></div>
       </article>
-      <article class="card reveal" style="--d:.16s">
+      <article class="card card--cream reveal" style="--d:.16s">
         <h3 class="h3">Every hike, kept</h3>
         <p>Your hike history lists each summit and each turn-back. Tap one to replay its route.</p>
         <div class="phone"><img src="assets/screens/history.webp" width="600" height="1298" alt="Hike history with time, stamina, climb and result for each hike" loading="lazy"></div>
@@ -296,7 +302,7 @@
 <!-- ============ FINAL CTA ============ -->
 <section class="cta">
   <div class="wrap">
-    <div class="cta__box on-dark">
+    <div class="cta__box">
       <p class="eyebrow reveal">Coming soon</p>
       <h2 class="display reveal" style="--d:.06s">Begin your climb.</h2>
       <p class="lead reveal" style="--d:.12s">Summit EXP is on its way to the App Store.</p>
@@ -309,7 +315,7 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <a class="logo" href="#top" aria-label="Summit EXP, back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#3f7362"/><path d="M5 24l7.5-12 4.5 7 3-4.5L27 24z" fill="#f5f1e6"/><circle cx="22.5" cy="9" r="2.4" fill="#f0c46a"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#f0c46a"/><path d="M5 24l7.5-12 4.5 7 3-4.5L27 24z" fill="#3a2712"/><circle cx="22.5" cy="9" r="2.4" fill="#ee8420"/></svg>
       Summit<b>EXP</b>
     </a>
     <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
