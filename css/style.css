@@ -338,7 +338,7 @@ a { color: inherit; }
 .split.in .w > span { transform: none; }
 
 /* ticker band */
-.marquee { background: var(--green-d); color: var(--paper-2); overflow: hidden; padding: clamp(9px, 1.5vw, 15px) 0; border-radius: clamp(14px, 2.5vw, 32px) clamp(14px, 2.5vw, 32px) 0 0; position: relative; z-index: 2; margin-top: calc(-1 * clamp(14px, 2.5vw, 32px)); padding-top: calc(clamp(9px, 1.5vw, 15px) + clamp(7px, 1.2vw, 16px)); }
+.marquee { background: var(--green-d); color: var(--paper-2); overflow: hidden; padding: clamp(9px, 1.5vw, 15px) 0; position: relative; z-index: 2; }
 .marquee__track { display: flex; width: max-content; animation: slide 46s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee span { font-size: clamp(12px, 1.7vw, 22px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; display: inline-flex; align-items: center; }
