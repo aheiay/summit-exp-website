@@ -338,11 +338,11 @@ a { color: inherit; }
 .split.in .w > span { transform: none; }
 
 /* ticker band */
-.marquee { background: var(--green-d); color: var(--paper-2); overflow: hidden; padding: clamp(9px, 1.5vw, 15px) 0; position: relative; z-index: 2; }
+.marquee { background: var(--gold); color: var(--ink); overflow: hidden; padding: clamp(9px, 1.5vw, 15px) 0; position: relative; z-index: 2; }
 .marquee__track { display: flex; width: max-content; animation: slide 46s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee span { font-size: clamp(12px, 1.7vw, 22px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; display: inline-flex; align-items: center; }
-.marquee span::after { content: ""; width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--gold); margin: 0 clamp(11px, 1.7vw, 24px); flex: none; }
+.marquee span::after { content: ""; width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--green-d); margin: 0 clamp(11px, 1.7vw, 24px); flex: none; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* stacked section edges */
