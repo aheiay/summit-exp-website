@@ -88,47 +88,42 @@
       <p class="eyebrow reveal">How a hike plays</p>
       <h2 class="h2 reveal" style="--d:.06s">From the map to the summit, one decision at a time.</h2>
     </div>
-    <div class="story__grid">
-      <div class="story__pin" aria-hidden="true">
-        <div class="phone"><div class="stack" id="stack">
-          <img class="on" src="assets/screens/map-list.webp" alt="">
-          <img src="assets/screens/start.webp" alt="" loading="lazy">
-          <img src="assets/screens/ready.webp" alt="" loading="lazy">
-          <img src="assets/screens/ingame.webp" alt="" loading="lazy">
-          <img src="assets/screens/leaderboard.webp" alt="" loading="lazy">
-        </div></div>
+    <div class="tour reveal" id="tour">
+      <div class="tour__list" role="tablist" aria-label="How a hike plays">
+        <button class="tour__tab" type="button" role="tab" id="tab0" aria-selected="true" aria-controls="tourpanel" tabindex="0" data-i="0">
+          <span class="tour__n">1</span>
+          <span class="tour__t"><b>Choose a real mountain</b><span class="tour__d">Browse maps by region. Each one is built from public geographic data, with its peak height, best season and the gear it asks for.</span></span>
+          <i class="tour__bar" aria-hidden="true"></i>
+        </button>
+        <button class="tour__tab" type="button" role="tab" id="tab1" aria-selected="false" aria-controls="tourpanel" tabindex="-1" data-i="1">
+          <span class="tour__n">2</span>
+          <span class="tour__t"><b>Pick where you start</b><span class="tour__d">Choose a trailhead and set off at a time that suits you. Early starts get the most daylight; a late start means walking in the dark.</span></span>
+          <i class="tour__bar" aria-hidden="true"></i>
+        </button>
+        <button class="tour__tab" type="button" role="tab" id="tab2" aria-selected="false" aria-controls="tourpanel" tabindex="-1" data-i="2">
+          <span class="tour__n">3</span>
+          <span class="tour__t"><b>Pack for the weather</b><span class="tour__d">Check the forecast, your stamina and what is on your back. Save a backpack setup for each mountain and pick it again next time.</span></span>
+          <i class="tour__bar" aria-hidden="true"></i>
+        </button>
+        <button class="tour__tab" type="button" role="tab" id="tab3" aria-selected="false" aria-controls="tourpanel" tabindex="-1" data-i="3">
+          <span class="tour__n">4</span>
+          <span class="tour__t"><b>Walk it, hex by hex</b><span class="tour__d">Tap a hex to walk. Rest, eat and scout along the way. Rain, weight and fitness change what every step costs.</span></span>
+          <i class="tour__bar" aria-hidden="true"></i>
+        </button>
+        <button class="tour__tab" type="button" role="tab" id="tab4" aria-selected="false" aria-controls="tourpanel" tabindex="-1" data-i="4">
+          <span class="tour__n">5</span>
+          <span class="tour__t"><b>Compare, quietly</b><span class="tour__d">Two boards: fastest time and least stamina. They are asynchronous, so you are comparing hikes, not racing live.</span></span>
+          <i class="tour__bar" aria-hidden="true"></i>
+        </button>
       </div>
-      <div class="story__steps">
-        <article class="step active" data-i="0">
-          <span class="step__n">1</span>
-          <h3 class="h3">Choose a real mountain</h3>
-          <p>Browse maps by region. Each one is built from public geographic data, with its peak height, best season and the gear it asks for.</p>
-          <div class="step__phone phone"><img src="assets/screens/map-detail.webp" width="600" height="1298" alt="Map detail for Dom in Switzerland, showing peak height and required gear" loading="lazy"></div>
-        </article>
-        <article class="step" data-i="1">
-          <span class="step__n">2</span>
-          <h3 class="h3">Pick where you start</h3>
-          <p>Choose a trailhead and set off at a time that suits you. Early starts get the most daylight; a late start means walking in the dark.</p>
-          <div class="step__phone phone"><img src="assets/screens/start.webp" width="600" height="1298" alt="Starting point screen with three stations and a set-off time slider" loading="lazy"></div>
-        </article>
-        <article class="step" data-i="2">
-          <span class="step__n">3</span>
-          <h3 class="h3">Pack for the weather</h3>
-          <p>Check the forecast, your stamina and what is on your back. Save a backpack setup for each mountain and pick it again next time.</p>
-          <div class="step__phone phone"><img src="assets/screens/ready.webp" width="600" height="1298" alt="Ready to hike screen with weather, stamina and packed gear" loading="lazy"></div>
-        </article>
-        <article class="step" data-i="3">
-          <span class="step__n">4</span>
-          <h3 class="h3">Walk it, hex by hex</h3>
-          <p>Tap a hex to walk. Rest, eat and scout along the way. Rain, weight and fitness change what every step costs.</p>
-          <div class="step__phone phone"><img src="assets/screens/ingame.webp" width="600" height="1298" alt="In-game view of a hiker on a hex-tile trail in the rain" loading="lazy"></div>
-        </article>
-        <article class="step" data-i="4">
-          <span class="step__n">5</span>
-          <h3 class="h3">Compare, quietly</h3>
-          <p>Two boards: fastest time and least stamina. They are asynchronous, so you are comparing hikes, not racing live.</p>
-          <div class="step__phone phone"><img src="assets/screens/leaderboard.webp" width="600" height="1298" alt="Leaderboard with weekly and all-time tabs" loading="lazy"></div>
-        </article>
+      <div class="tour__phone" id="tourpanel" role="tabpanel" aria-live="polite">
+        <div class="phone"><div class="stack" id="stack">
+          <img class="on" src="assets/screens/map-detail.webp" width="600" height="1298" alt="Map detail for Dom in Switzerland, showing peak height and required gear">
+          <img class="" src="assets/screens/start.webp" width="600" height="1298" alt="Starting point screen with three stations and a set-off time slider" loading="lazy">
+          <img class="" src="assets/screens/ready.webp" width="600" height="1298" alt="Ready to hike screen with weather, stamina and packed gear" loading="lazy">
+          <img class="" src="assets/screens/ingame.webp" width="600" height="1298" alt="In-game view of a hiker on a hex-tile trail in the rain" loading="lazy">
+          <img class="" src="assets/screens/leaderboard.webp" width="600" height="1298" alt="Leaderboard with weekly and all-time tabs" loading="lazy">
+        </div></div>
       </div>
     </div>
   </div>

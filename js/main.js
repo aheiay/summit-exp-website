@@ -7,12 +7,6 @@
   window.__summit = true;
   root.classList.add('js');
 
-  /* no real screen is this tall: the page sits in a frame sized to its content, so sticky and scroll effects cannot work */
-  const checkFrame = () => root.classList.toggle('static-frame', window.innerHeight > 2400);
-  checkFrame();
-  window.addEventListener('load', checkFrame);
-  window.addEventListener('resize', checkFrame);
-
   /* nav: solid after scroll + mobile sheet */
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 12);
@@ -93,17 +87,44 @@
     $$('.card').forEach((c) => cardIO.observe(c));
   }
 
-  /* pinned phone: swap screen with the active step (desktop) */
-  const steps = $$('.step');
-  const imgs = $$('#stack img');
-  if (steps.length && imgs.length && hasIO) {
-    const set = (i) => {
-      steps.forEach((s, k) => s.classList.toggle('active', k === i));
-      imgs.forEach((im, k) => { if (k === i && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('on', k === i); });
+  /* tabbed tour: click, swipe, keys, and a gentle auto-advance while in view */
+  const tour = $('#tour');
+  if (tour) {
+    const tabs = $$('.tour__tab', tour);
+    const imgs = $$('#stack img');
+    let cur = 0, auto = !reduce, inView = false;
+    const set = (i, user) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+      imgs.forEach((im, k) => { if (k === cur && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('on', k === cur); });
+      if (user) { auto = false; tour.classList.remove('is-auto'); }
+      else if (auto) { tour.classList.remove('is-auto'); void tour.offsetWidth; tour.classList.add('is-auto'); }
     };
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) set(Number(en.target.dataset.i)); });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    steps.forEach((s) => so.observe(s));
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => set(k, true));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); set(cur + 1, true); tabs[cur].focus(); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 1, true); tabs[cur].focus(); }
+      });
+    });
+    let x0 = null;
+    const ph = $('.tour__phone', tour);
+    ph.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    ph.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) set(cur + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+    tour.addEventListener('animationend', (e) => { if (auto && e.animationName === 'tourfill') set(cur + 1, false); });
+    const pause = () => tour.classList.toggle('is-paused', !inView || tour.matches(':hover') || tour.matches(':focus-within'));
+    tour.addEventListener('mouseenter', pause); tour.addEventListener('mouseleave', pause);
+    tour.addEventListener('focusin', pause); tour.addEventListener('focusout', pause);
+    if (hasIO) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && auto && !tour.classList.contains('is-auto')) tour.classList.add('is-auto');
+        pause();
+      }, { threshold: 0.4 }).observe(tour);
+    }
   }
 })();
