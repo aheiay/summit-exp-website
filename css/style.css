@@ -384,3 +384,9 @@ a { color: inherit; }
   .tour__tab { padding: 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .tour__bar { display: none; } }
+
+/* App Store pill: the dot sits in the left gutter so the label itself is truly centred */
+.btn--soon { --soon-pad: 40px; position: relative; padding: 0 var(--soon-pad) 0 calc(var(--soon-pad) + 0.14em); }
+.btn--soon.btn--sm { --soon-pad: 34px; padding: 0 var(--soon-pad) 0 calc(var(--soon-pad) + 0.14em); }
+.btn--soon .dot { position: absolute; left: calc(var(--soon-pad) - 22px); top: 50%; margin-top: -4.5px; }
+.btn--soon > span:not(.dot) { text-align: center; }
