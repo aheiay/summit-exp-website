@@ -398,7 +398,9 @@ a { color: inherit; }
 .extra { display: grid; grid-template-columns: 26px 1fr; column-gap: 12px; align-content: start; }
 .extra::before { content: ""; grid-row: span 2; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4.5 14.2c2 1.6 3.6 3.4 5 5.6C12.600 13.600 16.500 9 22 5.200' fill='none' stroke='%233f7362' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 .extra p { color: var(--ink-2); margin-top: 4px; font-size: 17px; }
-@media (min-width: 700px) { .ticket__stub { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.ticket__globe { position: absolute; z-index: 1; right: clamp(20px, 4vw, 48px); top: -26px; width: 132px; height: auto; transform: rotate(6deg); }
+@media (max-width: 699px) { .ticket__globe { width: 84px; right: 14px; top: -34px; } .ticket .free__t { padding-right: 76px; } }
+@media (min-width: 700px) { .ticket__stub { grid-template-columns: repeat(3, 1fr); gap: 32px; } .ticket__top { padding-right: 200px; } }
 
 /* tour: a dashed trail with a flag on the current step */
 .tour__list { position: relative; isolation: isolate; }
