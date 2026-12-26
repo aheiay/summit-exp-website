@@ -95,7 +95,7 @@
     let cur = 0, auto = !reduce, inView = false;
     const set = (i, user) => {
       cur = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; t.classList.toggle('done', k < cur); });
       imgs.forEach((im, k) => { if (k === cur && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('on', k === cur); });
       if (user) { auto = false; tour.classList.remove('is-auto'); }
       else if (auto) { tour.classList.remove('is-auto'); void tour.offsetWidth; tour.classList.add('is-auto'); }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Summit EXP — a real hiking game for the mountains you can't reach</title>
 <meta name="description" content="Summit EXP is an iOS hiking game built on real map data. Pick a real mountain, pack for the weather and walk it hex by hex. Coming soon to the App Store.">
-<meta name="theme-color" content="#f5f1e6">
+<meta name="theme-color" content="#fae6cb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Summit EXP — a real hiking game for the mountains you can't reach">
 <meta property="og:description" content="Real mountains. Real map data. An iOS hiking game, coming soon.">
@@ -45,6 +45,9 @@
 <main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
+  <img class="cloud cloud--a" src="assets/img/cloud.webp" width="520" height="260" alt="" aria-hidden="true">
+  <img class="cloud cloud--b" src="assets/img/cloud.webp" width="520" height="260" alt="" aria-hidden="true">
+  <div class="range" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow reveal">iOS · Hiking game · Coming soon</p>
@@ -52,12 +55,11 @@
       <p class="lead reveal" style="--d:.16s">Choose a real mountain, pack for the weather and walk it hex by hex. Built on public map data, by a hiker and indie developer.</p>
       <div class="hero__actions reveal" style="--d:.24s">
         <button class="btn btn--soon" type="button" disabled><span class="dot"></span><span>App Store<small>Coming soon</small></span></button>
-        <a class="btn btn--ghost" href="#how">See how it plays</a>
+        <a class="btn btn--paper" href="#how">See how it plays</a>
       </div>
       <p class="hero__note reveal" style="--d:.32s">For iPhone. 8 free maps to start.</p>
     </div>
     <div class="hero__visual" id="heroVisual" aria-hidden="false">
-      <div class="hero__ground"></div>
       <div class="phone ph-left"><img src="assets/screens/map-list.webp" width="600" height="1298" alt="Summit EXP map list showing mountains by region"></div>
       <div class="phone ph-right"><img src="assets/screens/start.webp" width="600" height="1298" alt="Summit EXP starting point screen with a set-off time slider"></div>
       <div class="phone ph-main"><img src="assets/screens/home.webp" width="600" height="1298" alt="Summit EXP home screen" fetchpriority="high"></div>
@@ -66,13 +68,13 @@
 </section>
 
 <!-- ============ STATS ============ -->
-<section class="stats" aria-label="At a glance">
-  <div class="wrap stats__grid">
-    <div class="stat reveal"><b data-count="70" data-suffix="+">70+</b><span>real mountains, from Europe, the US, Australia and Asia</span></div>
+<section class="stats torn" aria-label="At a glance">
+  <div class="wrap"><div class="stats__grid">
+    <div class="stat reveal"><b data-count="70" data-suffix="+">70+</b><span>real mountains, from Europe, the US, Oceania and Asia</span></div>
     <div class="stat reveal" style="--d:.07s"><b data-count="8">8</b><span>free maps to start: 3 in Hong Kong, 5 elsewhere</span></div>
     <div class="stat reveal" style="--d:.14s"><b data-count="4">4</b><span>regions of the world to explore</span></div>
     <div class="stat reveal" style="--d:.21s"><b data-count="2">2</b><span>leaderboards: fastest time and least stamina</span></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ============ TICKER ============ -->
@@ -130,10 +132,10 @@
 </section>
 
 <!-- ============ MAPS ============ -->
-<section class="section maps" id="maps">
+<section class="section maps torn" id="maps">
   <div class="wrap">
     <div class="maps__top">
-      <div class="maps__copy on-dark">
+      <div class="maps__copy">
         <p class="eyebrow reveal">Maps</p>
         <h2 class="h2 reveal" style="--d:.06s">70+ real mountains across four regions.</h2>
         <p class="lead reveal" style="--d:.12s">Start with 8 free maps, then keep going. More mountains arrive in regional map packs, from the Alps to Asia.</p>
@@ -143,33 +145,39 @@
           <li>Terrain from public geographic data</li>
         </ul>
       </div>
-      <div class="maps__phone reveal" style="--d:.1s"><div class="phone"><img src="assets/screens/map-detail.webp" width="600" height="1298" alt="Map detail for Dom, Switzerland, 4,545 metres, with required and suggested gear" loading="lazy"></div></div>
+      <div class="globe reveal" style="--d:.1s"><img src="assets/img/globe.webp" width="788" height="801" alt="Painted globe with a dashed trail linking orange summit flags" loading="lazy"></div>
     </div>
     <div class="regions">
-      <article class="region reveal">
+      <article class="pack reveal" style="--d:0s">
+        <img src="assets/img/asia-map.webp" width="804" height="380" alt="" loading="lazy" style="object-position:30% 50%">
+        <h3>Asia</h3>
+        <span class="badge"><b>8</b>peaks</span>
+        <p>Lantau Peak, Ma On Shan, Tai Mo Shan, Tateyama, Mt Fuji and more</p>
+      </article>
+      <article class="pack reveal" style="--d:.07s">
         <img src="assets/img/dom.webp" width="600" height="366" alt="" loading="lazy">
-        <span class="tag">Map packs</span>
-        <h3>Europe</h3><p>Glaciers and high summits, such as the Dom in Switzerland at 4,545 m.</p>
+        <h3>Europe</h3>
+        <span class="badge"><b>4,545</b>metres</span>
+        <p>The Dom in Switzerland, Pen y Fan in Wales and more</p>
       </article>
-      <article class="region reveal" style="--d:.07s">
-        <img src="assets/img/asia-map.webp" width="804" height="380" alt="" loading="lazy" style="object-position: 30% 50%">
-        <span class="tag">Map packs</span>
-        <h3>Asia</h3><p>From Hong Kong’s Lantau Peak and Tai Mo Shan to Mt Fuji.</p>
+      <article class="pack reveal" style="--d:.14s">
+        <img src="assets/img/pack-us.webp" width="400" height="818" alt="" loading="lazy" style="object-position:50% 0">
+        <h3>United States</h3>
+        <span class="badge"><b>6</b>peaks</span>
+        <p>Big granite walls, in their own regional pack</p>
       </article>
-      <article class="region region--plain reveal" style="--d:.14s">
-        <span class="tag">Map packs</span>
-        <h3>United States</h3><p>Big-country mountains, with their own regional packs.</p>
-      </article>
-      <article class="region region--plain alt reveal" style="--d:.21s">
-        <span class="tag">Map packs</span>
-        <h3>Australia</h3><p>A different hemisphere, a different season.</p>
+      <article class="pack pack--low reveal" style="--d:.21s">
+        <img src="assets/img/pack-oceania.webp" width="802" height="517" alt="" loading="lazy" style="object-position:100% 50%">
+        <h3>Oceania</h3>
+        <span class="badge"><b>7</b>peaks</span>
+        <p>Mt Cook, Mt Tasman, Mt Aspiring, Mt Ruapehu, Mt Ngauruhoe, Mt Taranaki, Mt Rolleston</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ FEATURES ============ -->
-<section class="section features" id="features">
+<section class="section features torn" id="features">
   <div class="wrap">
     <div class="features__head">
       <p class="eyebrow reveal">Features</p>
@@ -190,6 +198,7 @@
       <article class="card card--sky card--short reveal">
         <h3 class="h3">Weather and stamina</h3>
         <p>Rain, wind and heat change the cost of each step. Scout ahead, rest and eat before you run dry.</p>
+        <div class="sky" aria-hidden="true"><img class="cloud cloud--rain" src="assets/img/cloud.webp" width="520" height="260" alt="" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="icons" aria-hidden="true">
           <span><img src="assets/icons/scout.png" alt="" width="42" height="42" loading="lazy"></span>
           <span><img src="assets/icons/rest.png" alt="" width="42" height="42" loading="lazy"></span>
@@ -197,11 +206,11 @@
           <span><img src="assets/icons/equipment.png" alt="" width="42" height="42" loading="lazy"></span>
         </div>
       </article>
-      <article class="card card--paper reveal" style="--d:.08s">
+      <article class="card card--hikers reveal" style="--d:.08s">
         <h3 class="h3">Hiker slots</h3>
         <p>Keep a gear setup for each kind of mountain and switch in one tap.</p>
-        <span class="chip">Up to 5 slots</span>
-        <div class="phone"><img src="assets/screens/hikers.webp" width="600" height="1298" alt="Hiker selection with four hikers" loading="lazy"></div>
+        <span class="badge"><b>+5</b>hikers</span>
+        <img class="card__art" src="assets/img/hiker-group.webp" width="673" height="875" alt="Six hikers in colourful jackets" loading="lazy">
       </article>
       <article class="card card--cream reveal" style="--d:.16s">
         <h3 class="h3">Every hike, kept</h3>
@@ -213,7 +222,7 @@
 </section>
 
 <!-- ============ MEDALS ============ -->
-<section class="section medals" id="medals">
+<section class="section medals torn" id="medals">
   <div class="wrap medals__grid">
     <div>
       <p class="eyebrow reveal">Medals</p>
@@ -233,7 +242,7 @@
 </section>
 
 <!-- ============ WHY I MADE THIS + FREE TO PLAY ============ -->
-<section class="section maker" id="why">
+<section class="section maker torn" id="why">
   <div class="wrap">
     <div class="maker__grid">
       <div>
@@ -245,19 +254,21 @@
       </div>
       <div class="maker__img reveal" style="--d:.1s"><img src="assets/img/gazebo.webp" width="300" height="195" alt="A watercolour of a wooden trailhead gazebo among bushes" loading="lazy" style="width:100%;height:auto"></div>
     </div>
-    <div class="free">
-      <h3 class="free__t reveal">A free app, with no limits.</h3>
-      <p class="free__p reveal" style="--d:.06s">If you want to play more maps, or make things more convenient, you can buy extras. That’s it.</p>
-      <div class="extras">
-        <div class="extra reveal" style="--d:.1s"><h3 class="h3">More maps</h3><p>70+ more maps in regional packs, across Europe, the US, Australia and Asia.</p></div>
-        <div class="extra reveal" style="--d:.16s"><h3 class="h3">Extra hiker slots</h3><p>Keep more gear presets and switch between them quickly.</p></div>
+    <div class="ticket reveal">
+      <div class="ticket__top">
+        <h3 class="free__t">A free app, with no limits.</h3>
+        <p class="free__p">If you want to play more maps, or make things more convenient, you can buy extras. That’s it.</p>
+      </div>
+      <div class="ticket__stub">
+        <div class="extra"><h3 class="h3">More maps</h3><p>70+ more maps in regional packs, across Europe, the US, Oceania and Asia.</p></div>
+        <div class="extra"><h3 class="h3">Extra hiker slots</h3><p>Keep more gear presets and switch between them quickly.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section faq" id="faq">
+<section class="section faq torn" id="faq">
   <div class="wrap faq__grid">
     <div>
       <p class="eyebrow reveal">FAQ</p>
@@ -279,6 +290,8 @@
 <section class="cta">
   <div class="wrap">
     <div class="cta__box on-dark">
+      <img class="cloud cloud--a" src="assets/img/cloud.webp" width="520" height="260" alt="" aria-hidden="true">
+      <div class="range" aria-hidden="true"></div>
       <p class="eyebrow reveal">Coming soon</p>
       <h2 class="display reveal" style="--d:.06s">Begin your climb.</h2>
       <p class="lead reveal" style="--d:.12s">Summit EXP is on its way to the App Store.</p>

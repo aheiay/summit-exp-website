@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Scenery painter</title>
+<!-- Source of assets/img/range.webp and cloud.webp: brush-style mountains drawn on canvas. Open, then export the two canvases. -->
+<canvas id="range" width="2600" height="640"></canvas><canvas id="cloud" width="520" height="260"></canvas>
+<script>
+let seed=7; const R=()=>(seed=(seed*16807)%2147483647)/2147483647, r=(a,b)=>a+R()*(b-a);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t), css=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
+const C=document.getElementById('range').getContext('2d'), H=640;
+const poly=(c,p)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()};
+function side(x0,y0,x1,y1,n,j){const o=[];for(let i=0;i<=n;i++){const t=i/n;o.push([x0+(x1-x0)*t+r(-j,j)*Math.sin(t*3.14),y0+(y1-y0)*t+r(-j,j)*Math.sin(t*3.14)])}return o}
+function brush(c,x,y,len,ang,w,col){c.save();c.translate(x,y);c.rotate(ang);c.fillStyle=col;const p=[];for(let i=0;i<=8;i++)p.push([len*i/8,-w*Math.sin(3.14*i/8)*r(.5,1)]);for(let i=8;i>=0;i--)p.push([len*i/8,w*Math.sin(3.14*i/8)*r(.5,1)]);poly(c,p);c.fill();c.restore()}
+function mountain(cx,w,h,top,low){
+  const y=H-h,L=cx-w*r(.5,.56),Q=cx+w*r(.5,.56),aL=Math.atan2(h,L-cx),aR=Math.atan2(h,Q-cx);
+  for(let k=0;k<3;k++){C.globalAlpha=k<2?.45:1;const p=[...side(L-k,H,cx+r(-5,5),y+(k<2?-7+k*3:0),14,9-k*2),...side(cx,y,Q+k,H,14,9-k*2)];const g=C.createLinearGradient(0,y,0,H);g.addColorStop(0,css(top));g.addColorStop(1,css(low));C.fillStyle=g;poly(C,p);C.fill()}
+  C.globalAlpha=1;C.save();poly(C,[[L,H],[cx,y],[Q,H]]);C.clip();
+  C.fillStyle=css([20,60,70],.10);poly(C,[[cx,y],[Q,H],[cx+w*.1,H],[cx-w*.03,y+h*.55]]);C.fill();
+  for(let i=0;i<90;i++){const t=r(.12,1),l=R()<.5,x=cx+(l?-1:1)*w*.5*t*r(0,1),yy=y+h*t*r(.8,1);brush(C,x,yy,r(40,150)*h/420,(l?aL:aR)+r(-.18,.18),r(3,13),R()<.55?css(mix(top,[255,250,225],r(.15,.45)),r(.10,.28)):css(mix(low,[15,60,70],r(.1,.4)),r(.10,.24)))}
+  for(let i=0;i<20;i++){const t=r(.35,.97);C.fillStyle=css([255,246,214],r(.2,.42));C.beginPath();C.ellipse(cx+r(-.42,.42)*w*t,y+h*t,r(4,11),r(3,7),r(0,3),0,7);C.fill()}
+  if(h<230){C.restore();return}
+  const s=h*.27,sl=w*.5*.27,z=[[cx,y-3]];const n=7;for(let i=0;i<=n;i++){const t=i/n;z.push([cx+sl*(1.12-2.24*t),y+s*(i%2?r(.55,.8):r(1,1.45))*(1-.12*Math.abs(t-.5))])}
+  C.fillStyle=css([246,248,240],.96);poly(C,z);C.fill();
+  C.fillStyle=css([150,178,200],.42);poly(C,[[cx+2,y+6],[cx+sl*.95,y+s*.95],[cx+sl*.45,y+s*.7],[cx+sl*.28,y+s*1.05],[cx+sl*.05,y+s*.5]]);C.fill();
+  for(let i=0;i<9;i++)brush(C,cx+r(-.5,.5)*sl,y+s*r(.35,.9),r(18,46),(R()<.5?aL:aR),r(2,5),css([255,255,250],.6));
+  C.restore()}
+function flag(x,y,k=1){C.save();C.translate(x,y);C.scale(k,k);C.strokeStyle='#6b4630';C.lineWidth=6;C.lineCap='round';C.beginPath();C.moveTo(0,4);C.quadraticCurveTo(-3,-30,1,-64);C.stroke();C.fillStyle='#ee8a34';poly(C,[[3,-64],[30,-58],[58,-62],[46,-46],[56,-28],[30,-25],[3,-30]]);C.fill();brush(C,6,-52,44,.06,5,'rgba(255,190,110,.6)');brush(C,8,-36,38,-.05,4,'rgba(200,90,20,.35)');C.restore()}
+const G=[[104,176,122],[62,143,112]],T=[[78,160,132],[48,122,104]],B=[[128,166,192],[92,134,170]],P=[[162,190,204],[126,164,186]];
+[[180,520,330,P],[760,600,400,P],[1330,560,370,P],[1900,640,430,P],[2440,520,350,P]].forEach(([x,w,h,c])=>mountain(x,w,h,...c));
+[[430,620,440,B],[1090,640,470,B],[1650,560,390,T],[2200,640,460,B]].forEach(([x,w,h,c])=>mountain(x,w,h,...c));
+[[120,560,300,T],[690,560,320,G],[1370,600,330,G],[1930,560,290,G],[2520,600,340,T]].forEach(([x,w,h,c])=>mountain(x,w,h,...c));
+[[400,560,190,G],[1020,620,215,T],[1660,560,185,T],[2240,560,205,G]].forEach(([x,w,h,c])=>mountain(x,w,h,...c));
+flag(430,H-438,1.1);flag(1090,H-468,1.1);flag(2200,H-458,1.1);
+const K=document.getElementById('cloud').getContext('2d');
+[[150,165,92,44],[245,125,112,70],[350,165,100,48],[250,182,190,36]].forEach(([x,y,a,b])=>{for(let i=0;i<16;i++){K.fillStyle=`rgba(255,253,244,${r(.14,.4)})`;K.beginPath();K.ellipse(x+r(-16,16),y+r(-9,9),a*r(.7,1.05),b*r(.65,1.05),r(-.12,.12),0,7);K.fill()}});
+for(let i=0;i<26;i++)brush(K,r(70,330),r(105,200),r(50,140),r(-.12,.12),r(3,9),`rgba(255,255,250,${r(.15,.4)})`);
+</script>
