@@ -188,6 +188,7 @@ a { color: inherit; }
 .pack p { margin-top: 10px; }
 .pack h3 { font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 600;  }
 .pack p { font-size: 17px; line-height: 1.4; }
+.pack .pack__soon { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: #f6cd76; }
 
 /* ——— features (bento) ——— */
 .features__head { max-width: 760px; margin-bottom: clamp(20px, 3vw, 36px); }
@@ -464,6 +465,7 @@ a { color: inherit; }
   .pack h3, .pack p { padding: 0 11px; }
   .pack h3 { font-size: 18px; }
   .pack p { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+  .pack .pack__soon { margin-top: auto; padding-top: 10px; font-size: 11px; }
   .pack .badge { top: 8px; right: 8px; min-width: 46px; padding: 5px 6px 6px; border-radius: 11px; font-size: 11px; }
   .pack .badge b { font-size: 17px; }
 }
